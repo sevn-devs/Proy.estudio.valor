@@ -1231,27 +1231,62 @@ textarea.form-control {
 .tear-tab {
   background: var(--bg-card);
   border: 1px dashed var(--border-violet);
+  border-top: 2px dashed rgba(255, 255, 255, 0.35);
   border-radius: var(--radius-md);
   padding: 16px 10px;
   text-align: center;
   width: 108px;
   cursor: pointer;
-  transition: var(--transition);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.3s;
   position: relative;
   user-select: none;
+  transform-origin: top center;
 }
 
-.tear-tab:hover, .tear-tab:active {
-  transform: translateY(4px);
+.tear-tab:hover {
+  transform: translateY(6px);
   background: var(--bg-card-hover);
   border-color: var(--aa-purple);
-  box-shadow: 0 0 15px rgba(136, 66, 253, 0.3);
+  box-shadow: 0 8px 20px rgba(136, 66, 253, 0.35);
+}
+
+.tear-tab:active {
+  transform: translateY(10px) scale(0.98);
+}
+
+@keyframes tearOffAction {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(6px) rotate(-4deg);
+  }
+  55% {
+    transform: translateY(18px) rotate(8deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(26px) rotate(5deg);
+    opacity: 0.38;
+  }
+}
+
+.tear-tab.tearing {
+  animation: tearOffAction 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  pointer-events: none;
 }
 
 .tear-tab.torn {
   opacity: 0.35;
-  transform: translateY(16px) rotate(4deg);
+  transform: translateY(26px) rotate(5deg);
   pointer-events: none;
+  border-top: 2px dotted rgba(239, 68, 68, 0.6);
+  filter: grayscale(0.5);
+}
+
+.tear-tab.torn .tear-action-hint {
+  color: var(--aa-gold);
+  font-weight: 700;
 }
 
 .tear-phone {

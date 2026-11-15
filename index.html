@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
@@ -11,6 +11,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="format-detection" content="telephone=no">
   <title>Estudio Jurídico | Asesoramiento y Representación Legal en Argentina</title>
+
+  <!-- Favicon e Iconos (Flaticon Magnific) -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192x192.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon-192x192.png">
+  <link rel="shortcut icon" href="favicon.ico">
 
   <!-- Meta SEO -->
   <meta name="description"
@@ -1334,28 +1341,62 @@
     .tear-tab {
       background: var(--bg-card);
       border: 1px dashed var(--border-violet);
+      border-top: 2px dashed rgba(255, 255, 255, 0.35);
       border-radius: var(--radius-md);
       padding: 16px 10px;
       text-align: center;
       width: 108px;
       cursor: pointer;
-      transition: var(--transition);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.3s;
       position: relative;
       user-select: none;
+      transform-origin: top center;
     }
 
-    .tear-tab:hover,
-    .tear-tab:active {
-      transform: translateY(4px);
+    .tear-tab:hover {
+      transform: translateY(6px);
       background: var(--bg-card-hover);
       border-color: var(--aa-purple);
-      box-shadow: 0 0 15px rgba(136, 66, 253, 0.3);
+      box-shadow: 0 8px 20px rgba(136, 66, 253, 0.35);
+    }
+
+    .tear-tab:active {
+      transform: translateY(10px) scale(0.98);
+    }
+
+    @keyframes tearOffAction {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      25% {
+        transform: translateY(6px) rotate(-4deg);
+      }
+      55% {
+        transform: translateY(18px) rotate(8deg);
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(26px) rotate(5deg);
+        opacity: 0.38;
+      }
+    }
+
+    .tear-tab.tearing {
+      animation: tearOffAction 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      pointer-events: none;
     }
 
     .tear-tab.torn {
       opacity: 0.35;
-      transform: translateY(16px) rotate(4deg);
+      transform: translateY(26px) rotate(5deg);
       pointer-events: none;
+      border-top: 2px dotted rgba(239, 68, 68, 0.6);
+      filter: grayscale(0.5);
+    }
+
+    .tear-tab.torn .tear-action-hint {
+      color: var(--aa-gold);
+      font-weight: 700;
     }
 
     .tear-phone {
@@ -2712,6 +2753,9 @@
       <div class="footer-bottom">
         <div>
           © 2026 Estudio Jurídico Valor y Asociados. Todos los derechos reservados.
+        </div>
+        <div>
+          <a href="https://www.flaticon.es/iconos-gratis/abogado" title="abogado iconos" target="_blank" rel="noopener noreferrer" style="color: inherit; opacity: 0.75; font-size: 0.75rem;">Abogado iconos creados por Magnific - Flaticon</a>
         </div>
         <div>
           Atención Personalizada | Confidencialidad | Experiencia
@@ -4125,10 +4169,10 @@
         <p style=_0xdec(355)>
           Para atención inmediata prioritaria, comunicate directo con la guardia de tu zona:
         </p>
-        <a href=_0xdec(356) target=_0xdec(211) class=_0xdec(212) style=_0xdec(357)>
-          <i class=_0xdec(214)></i> Continuar por WhatsApp con el Abogado
+        <a href="${waLink}" target="_blank" class="btn btn-whatsapp" style="font-size: 1rem; padding: 14px 28px; width: 100%; margin-bottom: 12px;">
+          <i class="fa-brands fa-whatsapp"></i> Continuar por WhatsApp con el Abogado
         </a>
-        <button onclick=_0xdec(358) class=_0xdec(216) style=_0xdec(359)>
+        <button onclick="location.reload()" class="btn btn-outline" style="width: 100%; font-size: 0.85rem;">
           Cargar otra consulta
         </button>
       </div>
@@ -4136,51 +4180,121 @@
         });
       }
 
+      function playTearSound() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          if (ctx.state === 'suspended') ctx.resume();
+          const duration = 0.14;
+          const bufferSize = Math.floor(ctx.sampleRate * duration);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            const decay = Math.exp(-i / (bufferSize * 0.3));
+            data[i] = (Math.random() * 2 - 1) * decay * 0.7;
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1600;
+          filter.Q.value = 1.6;
+          noise.connect(filter);
+          filter.connect(ctx.destination);
+          noise.start();
+        } catch (e) {}
+      }
+
+      function showTearToast(phone) {
+        let toast = document.getElementById('tearToastNotification');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'tearToastNotification';
+          toast.style.cssText = 'position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(18,23,34,0.96);color:#fff;border:1px solid #8842FD;padding:12px 22px;border-radius:9999px;font-size:0.9rem;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,0.8),0 0 20px rgba(136,66,253,0.4);z-index:9999;opacity:0;transition:all 0.3s cubic-bezier(0.16,1,0.3,1);pointer-events:none;';
+          document.body.appendChild(toast);
+        }
+        toast.innerHTML = `<i class="fa-solid fa-scissors" style="color:#C394FF;"></i> ¡Arrancaste el teléfono <strong>${phone}</strong>! (Copiado al portapapeles)`;
+        toast.style.opacity = '1';
+        toast.style.transform = 'translateX(-50%) translateY(0)';
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateX(-50%) translateY(20px)';
+        }, 3200);
+      }
 
       function _0xa2ed() {
-        const tabs = document.querySelectorAll(_0xdec(360));
+        const tabs = document.querySelectorAll('.tear-tab');
         tabs.forEach(tab => {
-          tab.addEventListener(_0xdec(126), () => {
-            const phone = tab.getAttribute(_0xdec(361)) || _0xdec(63);
+          tab.addEventListener('click', () => {
+            if (tab.classList.contains('torn')) return;
+
+            const phone = tab.getAttribute('data-phone') || '11 3461-4115';
             const cleanPhone = phone.replace(/[^0-9]/g, '');
 
+            // 1. Efecto acústico de papel rasgándose
+            playTearSound();
 
-            tab.classList.add(_0xdec(362));
+            // 2. Animación física de arrancar el talón
+            tab.classList.add('tearing');
+            setTimeout(() => {
+              tab.classList.remove('tearing');
+              tab.classList.add('torn');
+            }, 450);
 
-
-            if (navigator.clipboard) {
-              navigator.clipboard.writeText(phone);
+            // 3. Vibración táctil si el dispositivo la soporta
+            if (navigator.vibrate) {
+              try { navigator.vibrate([30, 20, 40]); } catch (e) {}
             }
 
+            // 4. Copiar al portapapeles (robusto para Opera, Chrome, Windows 11)
+            let copied = false;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(phone).then(() => { copied = true; }).catch(() => {});
+            }
+            if (!copied) {
+              try {
+                const ta = document.createElement('textarea');
+                ta.value = phone;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+              } catch (e) {}
+            }
 
+            // 5. Toast flotante de confirmación visual
+            showTearToast(phone);
+
+            // 6. Confirmación y apertura directa a WhatsApp
             setTimeout(() => {
-              const abrir = confirm(`¡Arrancaste el teléfono ${phone}! (Copiado al portapapeles).\n\n¿Querés enviar un mensaje de WhatsApp ahora mismo al estudio?`);
+              const abrir = confirm(`¡Arrancaste el teléfono ${phone}!\n(El número fue copiado a tu portapapeles).\n\n¿Querés enviar un mensaje de WhatsApp ahora mismo al estudio?`);
               if (abrir) {
-                window.open(`https://wa.me/549${cleanPhone}?text=Hola%2C%20quisiera%20hacer%20una%20consulta%20legal%20con%20Valor%20y%20Asociados`, _0xdec(211));
+                window.open(`https://wa.me/549${cleanPhone}?text=Hola%2C%20quisiera%20hacer%20una%20consulta%20legal%20con%20Valor%20y%20Asociados`, '_blank');
               }
-            }, 250);
+            }, 300);
           });
         });
       }
 
-
       function _0xa30a() {
-        const toggle = document.getElementById(_0xdec(363));
-        const navLinks = document.getElementById(_0xdec(364));
+        const toggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
 
         if (toggle && navLinks) {
-          toggle.addEventListener(_0xdec(126), () => {
-            navLinks.classList.toggle(_0xdec(129));
-            toggle.innerHTML = navLinks.classList.contains(_0xdec(129))
-              ? _0xdec(365)
-              : _0xdec(366);
+          toggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            toggle.innerHTML = navLinks.classList.contains('open')
+              ? '<i class="fa-solid fa-xmark"></i>'
+              : '<i class="fa-solid fa-bars"></i>';
           });
 
-
-          navLinks.querySelectorAll(_0xdec(367)).forEach(link => {
-            link.addEventListener(_0xdec(126), () => {
-              navLinks.classList.remove(_0xdec(129));
-              toggle.innerHTML = _0xdec(366);
+          navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+              navLinks.classList.remove('open');
+              toggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
             });
           });
         }

@@ -112,6 +112,49 @@ function initConsultationForm() {
   });
 }
 
+function playTearSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    if (ctx.state === 'suspended') ctx.resume();
+    const duration = 0.14;
+    const bufferSize = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      const decay = Math.exp(-i / (bufferSize * 0.3));
+      data[i] = (Math.random() * 2 - 1) * decay * 0.7;
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 1600;
+    filter.Q.value = 1.6;
+    noise.connect(filter);
+    filter.connect(ctx.destination);
+    noise.start();
+  } catch (e) {}
+}
+
+function showTearToast(phone) {
+  let toast = document.getElementById('tearToastNotification');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'tearToastNotification';
+    toast.style.cssText = 'position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(18,23,34,0.96);color:#fff;border:1px solid #8842FD;padding:12px 22px;border-radius:9999px;font-size:0.9rem;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,0.8),0 0 20px rgba(136,66,253,0.4);z-index:9999;opacity:0;transition:all 0.3s cubic-bezier(0.16,1,0.3,1);pointer-events:none;';
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = `<i class="fa-solid fa-scissors" style="color:#C394FF;"></i> ¡Arrancaste el teléfono <strong>${phone}</strong>! (Copiado al portapapeles)`;
+  toast.style.opacity = '1';
+  toast.style.transform = 'translateX(-50%) translateY(0)';
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(-50%) translateY(20px)';
+  }, 3200);
+}
+
 /**
  * Talones interactivos que replican el flyer ("ARRANCÁ TU TELÉFONO DE CONTACTO")
  */
@@ -119,24 +162,54 @@ function initTearTabs() {
   const tabs = document.querySelectorAll('.tear-tab');
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
+      if (tab.classList.contains('torn')) return;
+
       const phone = tab.getAttribute('data-phone') || '11 3461-4115';
       const cleanPhone = phone.replace(/[^0-9]/g, '');
 
-      // Animación de arrancar
-      tab.classList.add('torn');
+      // 1. Sonido acústico de papel rasgándose
+      playTearSound();
 
-      // Copiar al portapapeles
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(phone);
+      // 2. Animación de rasgado
+      tab.classList.add('tearing');
+      setTimeout(() => {
+        tab.classList.remove('tearing');
+        tab.classList.add('torn');
+      }, 450);
+
+      // 3. Vibración táctil si el dispositivo la soporta
+      if (navigator.vibrate) {
+        try { navigator.vibrate([30, 20, 40]); } catch (e) {}
       }
 
-      // Preguntar si quiere abrir WhatsApp directo
+      // 4. Copiar al portapapeles (robusto para Opera, Chrome, Windows 11)
+      let copied = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(phone).then(() => { copied = true; }).catch(() => {});
+      }
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = phone;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) {}
+      }
+
+      // 5. Toast visual
+      showTearToast(phone);
+
+      // 6. Consultar si desea abrir WhatsApp
       setTimeout(() => {
-        const abrir = confirm(`¡Arrancaste el teléfono ${phone}! (Copiado al portapapeles).\n\n¿Querés enviar un mensaje de WhatsApp ahora mismo al estudio?`);
+        const abrir = confirm(`¡Arrancaste el teléfono ${phone}!\n(El número fue copiado a tu portapapeles).\n\n¿Querés enviar un mensaje de WhatsApp ahora mismo al estudio?`);
         if (abrir) {
           window.open(`https://wa.me/549${cleanPhone}?text=Hola%2C%20quisiera%20hacer%20una%20consulta%20legal%20con%20Valor%20y%20Asociados`, '_blank');
         }
-      }, 250);
+      }, 300);
     });
   });
 }
