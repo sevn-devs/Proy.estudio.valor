@@ -1,5 +1,5 @@
 /**
- * ESTUDIO JURÍDICO VALOR Y ASOCIADOS
+ * ESTUDIO JURÍDICO DE EJEMPLO
  * Motor del Chatbot Legal Inteligente con Selector de Provincia y Derivación Humana
  */
 
@@ -66,7 +66,7 @@ class LegalChatbot {
   appendMessage(text, sender = 'bot', options = null) {
     const msgDiv = document.createElement('div');
     msgDiv.className = `message ${sender}`;
-    
+
     // Convertir markdown básico (**negrita**)
     const formattedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
     msgDiv.innerHTML = `<div>${formattedText}</div>`;
@@ -93,7 +93,7 @@ class LegalChatbot {
 
   renderWelcome() {
     this.appendMessage(
-      "⚖️ ¡Hola! Soy el asistente inteligente de **Valor y Asociados**. Para orientarte y asignarte al especialista en tu jurisdicción, ¿desde qué **provincia de Argentina** nos consultas?",
+      "⚖️ ¡Hola! Soy el asistente inteligente de **Tu Estudio Juridico**. Para orientarte y asignarte al especialista en tu jurisdicción, ¿desde qué **provincia de Argentina** nos consultas?",
       'bot',
       [
         {
@@ -356,7 +356,7 @@ class LegalChatbot {
 
   escalateToHuman(motivoConsulta = "") {
     const prov = this.userState.provincia || "Argentina (a determinar)";
-    
+
     // Seleccionar el teléfono idóneo según la provincia
     let telefonoTarget = CONTACTO_OFICIAL.telefonos[0]; // CABA por defecto
     if (prov.toLowerCase().includes("tucumán") || prov.toLowerCase().includes("santiago") || prov.toLowerCase().includes("salta") || prov.toLowerCase().includes("jujuy")) {
@@ -364,7 +364,7 @@ class LegalChatbot {
     }
 
     const mensajeWhatsApp = encodeURIComponent(
-      `Hola Estudio Jurídico Valor y Asociados. Me comunico desde ${prov}. Mi consulta es: "${motivoConsulta}". Quisiera asesoramiento con un abogado del equipo.`
+      `Hola Estudio Jurídico ejemplo y Asociados. Me comunico desde ${prov}. Mi consulta es: "${motivoConsulta}". Quisiera asesoramiento con un abogado del equipo.`
     );
 
     const waUrl = `https://wa.me/${telefonoTarget.link}?text=${mensajeWhatsApp}`;
@@ -399,9 +399,9 @@ class LegalChatbot {
 
   saveLeadToLocal(lead) {
     try {
-      const leads = JSON.parse(localStorage.getItem('valor_consultas_leads') || '[]');
+      const leads = JSON.parse(localStorage.getItem('ejemplo_consultas_leads') || '[]');
       leads.unshift(lead);
-      localStorage.setItem('valor_consultas_leads', JSON.stringify(leads));
+      localStorage.setItem('ejemplo_consultas_leads', JSON.stringify(leads));
     } catch (e) {
       console.warn("Storage no disponible", e);
     }

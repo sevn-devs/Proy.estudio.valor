@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Figma Prototype Mockup - Estudio Jurídico Valor y Asociados (Artificial Analysis Style)</title>
-  
+  <title>Figma Prototype Mockup - Estudio Jurídico ejemplo y Asociados (Artificial Analysis Style)</title>
+
   <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <style>
@@ -38,7 +41,9 @@
       --aa-cyan: #38BDF8;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -67,7 +72,9 @@
       z-index: 100;
     }
 
-    .toolbar-left, .toolbar-center, .toolbar-right {
+    .toolbar-left,
+    .toolbar-center,
+    .toolbar-right {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -106,7 +113,9 @@
       gap: 8px;
     }
 
-    .project-name strong { color: #fff; }
+    .project-name strong {
+      color: #fff;
+    }
 
     .tool-group {
       display: flex;
@@ -240,7 +249,7 @@
     .figma-canvas {
       flex: 1;
       background-color: var(--figma-canvas);
-      background-image: 
+      background-image:
         radial-gradient(ellipse at 50% 10%, rgba(136, 66, 253, 0.08) 0%, transparent 60%),
         linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
@@ -271,7 +280,10 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    .frame-title-bar i { color: var(--figma-purple); }
+    .frame-title-bar i {
+      color: var(--figma-purple);
+    }
+
     .frame-title-bar .frame-dim {
       font-size: 0.72rem;
       background: rgba(255, 255, 255, 0.06);
@@ -363,7 +375,10 @@
       font-size: 0.8rem;
     }
 
-    .prop-label { color: var(--figma-text-muted); }
+    .prop-label {
+      color: var(--figma-text-muted);
+    }
+
     .prop-val {
       color: #fff;
       font-family: 'JetBrains Mono', monospace;
@@ -435,6 +450,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- 1. TOOLBAR SUPERIOR -->
@@ -446,25 +462,32 @@
       </div>
       <div class="project-name">
         <span>Estudio Jurídico</span>
-        <strong>Valor y Asociados</strong>
-        <span style="font-size: 0.72rem; color: var(--aa-lavender); font-family: 'JetBrains Mono', monospace;">• Artificial Analysis Design System</span>
+        <strong>ejemplo y Asociados</strong>
+        <span style="font-size: 0.72rem; color: var(--aa-lavender); font-family: 'JetBrains Mono', monospace;">•
+          Artificial Analysis Design System</span>
       </div>
     </div>
 
     <!-- Herramientas centrales -->
     <div class="toolbar-center">
       <div class="tool-group">
-        <button class="tool-btn active" id="toolMove" title="Move Tool (V)"><i class="fa-solid fa-arrow-pointer"></i></button>
-        <button class="tool-btn" id="toolZoomIn" title="Acercar (+)"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-        <button class="tool-btn" id="toolZoomOut" title="Alejar (-)"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+        <button class="tool-btn active" id="toolMove" title="Move Tool (V)"><i
+            class="fa-solid fa-arrow-pointer"></i></button>
+        <button class="tool-btn" id="toolZoomIn" title="Acercar (+)"><i
+            class="fa-solid fa-magnifying-glass-plus"></i></button>
+        <button class="tool-btn" id="toolZoomOut" title="Alejar (-)"><i
+            class="fa-solid fa-magnifying-glass-minus"></i></button>
         <button class="tool-btn" id="toolResetZoom" title="100%">100%</button>
       </div>
 
       <div class="tool-group">
         <button class="tool-btn active" id="btnViewAll" onclick="switchView('all')">Todos</button>
-        <button class="tool-btn" id="btnViewDesktop" onclick="switchView('desktop')"><i class="fa-solid fa-display"></i> Desktop</button>
-        <button class="tool-btn" id="btnViewMobile" onclick="switchView('mobile')"><i class="fa-solid fa-mobile-screen"></i> Mobile</button>
-        <button class="tool-btn" id="btnViewTokens" onclick="switchView('tokens')"><i class="fa-solid fa-palette"></i> Design Tokens</button>
+        <button class="tool-btn" id="btnViewDesktop" onclick="switchView('desktop')"><i class="fa-solid fa-display"></i>
+          Desktop</button>
+        <button class="tool-btn" id="btnViewMobile" onclick="switchView('mobile')"><i
+            class="fa-solid fa-mobile-screen"></i> Mobile</button>
+        <button class="tool-btn" id="btnViewTokens" onclick="switchView('tokens')"><i class="fa-solid fa-palette"></i>
+          Design Tokens</button>
       </div>
     </div>
 
@@ -556,14 +579,15 @@
         </div>
         <div class="mockup-frame design-system">
           <h3 style="font-size: 1.4rem; color: #fff; margin-bottom: 4px; font-weight: 700; letter-spacing: -0.02em;">
-            VALOR Y ASOCIADOS
+            ejemplo Y ASOCIADOS
           </h3>
           <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 22px;">
             Inspirado en la arquitectura visual de artificialanalysis.ai.
           </p>
 
           <!-- Paleta de Colores -->
-          <h4 style="font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--aa-lavender); margin-bottom: 12px; text-transform: uppercase;">
+          <h4
+            style="font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--aa-lavender); margin-bottom: 12px; text-transform: uppercase;">
             1. Core Palette (Dark SaaS / Tech)
           </h4>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px;">
@@ -571,39 +595,46 @@
               <div class="color-preview" style="background: #8842FD; box-shadow: 0 0 10px #8842FD;"></div>
               <div>
                 <strong style="font-size: 0.82rem; display: block; color: #fff;">Electric Violet</strong>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #aaa;">#8842FD • Primary</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #aaa;">#8842FD •
+                  Primary</span>
               </div>
             </div>
             <div class="color-swatch-item">
               <div class="color-preview" style="background: #080A0F; border: 1px solid #333;"></div>
               <div>
                 <strong style="font-size: 0.82rem; display: block; color: #fff;">Deep Canvas</strong>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #aaa;">#080A0F • Background</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #aaa;">#080A0F •
+                  Background</span>
               </div>
             </div>
             <div class="color-swatch-item">
               <div class="color-preview" style="background: #121722; border: 1px solid #333;"></div>
               <div>
                 <strong style="font-size: 0.82rem; display: block; color: #fff;">Card Surface</strong>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #aaa;">#121722 • Hairline</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #aaa;">#121722 •
+                  Hairline</span>
               </div>
             </div>
             <div class="color-swatch-item">
               <div class="color-preview" style="background: #10B981; box-shadow: 0 0 10px #10B981;"></div>
               <div>
                 <strong style="font-size: 0.82rem; display: block; color: #fff;">Live Status Green</strong>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #aaa;">#10B981 • Realtime</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #aaa;">#10B981 •
+                  Realtime</span>
               </div>
             </div>
           </div>
 
           <!-- Tipografía -->
-          <h4 style="font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--aa-lavender); margin-bottom: 12px; text-transform: uppercase;">
+          <h4
+            style="font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--aa-lavender); margin-bottom: 12px; text-transform: uppercase;">
             2. Typography Stack (Suisse Neo-Grotesk)
           </h4>
-          <div style="background: rgba(255,255,255,0.03); padding: 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px;">
+          <div
+            style="background: rgba(255,255,255,0.03); padding: 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px;">
             <div style="margin-bottom: 12px;">
-              <span style="font-size: 1.25rem; font-weight: 700; display: block; color: #fff; letter-spacing: -0.025em;">
+              <span
+                style="font-size: 1.25rem; font-weight: 700; display: block; color: #fff; letter-spacing: -0.025em;">
                 Plus Jakarta Sans / Suisse Int'l
               </span>
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-secondary);">
@@ -611,7 +642,8 @@
               </span>
             </div>
             <div>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 500; display: block; color: var(--aa-lavender);">
+              <span
+                style="font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 500; display: block; color: var(--aa-lavender);">
                 JetBrains Mono
               </span>
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-secondary);">
@@ -621,17 +653,21 @@
           </div>
 
           <!-- Componentes Clave -->
-          <h4 style="font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--aa-lavender); margin-bottom: 12px; text-transform: uppercase;">
+          <h4
+            style="font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--aa-lavender); margin-bottom: 12px; text-transform: uppercase;">
             3. Buttons & Controls
           </h4>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button style="padding: 10px 20px; border-radius: 999px; background: linear-gradient(135deg, #8842FD, #6D28D9); color: #fff; font-weight: 600; border: none; font-size: 0.82rem; box-shadow: 0 0 15px rgba(136,66,253,0.4); cursor: pointer;">
+            <button
+              style="padding: 10px 20px; border-radius: 999px; background: linear-gradient(135deg, #8842FD, #6D28D9); color: #fff; font-weight: 600; border: none; font-size: 0.82rem; box-shadow: 0 0 15px rgba(136,66,253,0.4); cursor: pointer;">
               Button Primary
             </button>
-            <button style="padding: 10px 20px; border-radius: 999px; background: #10B981; color: #fff; font-weight: 600; border: none; font-size: 0.82rem; cursor: pointer;">
+            <button
+              style="padding: 10px 20px; border-radius: 999px; background: #10B981; color: #fff; font-weight: 600; border: none; font-size: 0.82rem; cursor: pointer;">
               <i class="fa-brands fa-whatsapp"></i> WhatsApp CTA
             </button>
-            <button style="padding: 10px 20px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: #fff; font-weight: 600; font-size: 0.82rem; cursor: pointer;">
+            <button
+              style="padding: 10px 20px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: #fff; font-weight: 600; font-size: 0.82rem; cursor: pointer;">
               Secondary Outline
             </button>
           </div>
@@ -649,7 +685,9 @@
 
       <div class="inspect-content" id="inspectPanel">
         <div>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--figma-text-muted); font-weight: 600;">Componente Seleccionado</span>
+          <span
+            style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--figma-text-muted); font-weight: 600;">Componente
+            Seleccionado</span>
           <h4 id="selectedCompName" style="color: #fff; font-size: 1rem; margin-top: 4px;">Landing Page Principal</h4>
         </div>
 
@@ -673,13 +711,15 @@
         </div>
 
         <div>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--figma-text-muted); font-weight: 600; margin-bottom: 8px; display: block;">CSS Tokens</span>
+          <span
+            style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--figma-text-muted); font-weight: 600; margin-bottom: 8px; display: block;">CSS
+            Tokens</span>
           <div class="code-box" id="inspectCssBox">/* Artificial Analysis Tokens */
-background: #080A0F;
-color: #FFFFFF;
-font-family: 'Plus Jakarta Sans', sans-serif;
-border: 1px solid rgba(255,255,255,0.08);
-border-radius: 16px;</div>
+            background: #080A0F;
+            color: #FFFFFF;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;</div>
         </div>
 
         <button class="btn-copy" onclick="copyCssSnippet()">
@@ -687,7 +727,8 @@ border-radius: 16px;</div>
         </button>
 
         <div style="border-top: 1px solid var(--figma-panel-border); padding-top: 14px;">
-          <a href="index.html" target="_blank" style="font-size: 0.8rem; color: var(--aa-lavender); display: flex; align-items: center; gap: 6px;">
+          <a href="index.html" target="_blank"
+            style="font-size: 0.8rem; color: var(--aa-lavender); display: flex; align-items: center; gap: 6px;">
             <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir Landing Page en vivo
           </a>
         </div>
@@ -829,4 +870,5 @@ color: #FFFFFF; font-family: 'JetBrains Mono', monospace;`
     }
   </script>
 </body>
+
 </html>

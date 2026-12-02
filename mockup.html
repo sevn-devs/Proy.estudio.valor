@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Figma Prototype Mockup - Estudio Jurídico Valor y Asociados</title>
-  
+  <title>Figma Prototype Mockup - Estudio Jurídico de Ejemplo!</title>
+
   <!-- Google Fonts & Font Awesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,400;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,400;1,700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous"
+    referrerpolicy="no-referrer">
 
   <style>
     /* ==========================================================================
@@ -27,7 +32,8 @@
       --figma-canvas: #121212;
       --figma-canvas-grid: #1c1c1c;
 
-      /* Design System Tokens de Valor y Asociados */
+      /* Design System Tokens de Estudio Juridico
+      */
       --brand-navy: #0F2744;
       --brand-gold: #C99C3B;
       --brand-green: #3F6048;
@@ -36,7 +42,9 @@
       --brand-text: #1D2633;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -65,7 +73,9 @@
       z-index: 100;
     }
 
-    .toolbar-left, .toolbar-center, .toolbar-right {
+    .toolbar-left,
+    .toolbar-center,
+    .toolbar-right {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -231,7 +241,7 @@
     .figma-canvas {
       flex: 1;
       background-color: var(--figma-canvas);
-      background-image: 
+      background-image:
         radial-gradient(var(--figma-canvas-grid) 1.5px, transparent 1.5px);
       background-size: 24px 24px;
       overflow: auto;
@@ -455,7 +465,7 @@
     .mockup-card {
       background: #fff;
       border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
       overflow: hidden;
       border: 1px solid #e5dec9;
       display: flex;
@@ -496,6 +506,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- 1. BARRA SUPERIOR DE FIGMA -->
@@ -507,7 +518,7 @@
       </div>
       <div class="project-name">
         <span>Estudio Jurídico</span>
-        <strong>Valor y Asociados</strong>
+        <strong>VEjemplo</strong>
         <span style="font-size: 0.72rem; color: #0acf83;">• v2.4 Prototype</span>
       </div>
     </div>
@@ -515,19 +526,25 @@
     <!-- Herramientas centrales -->
     <div class="toolbar-center">
       <div class="tool-group">
-        <button class="tool-btn active" id="toolMove" title="Move Tool (V)"><i class="fa-solid fa-arrow-pointer"></i></button>
+        <button class="tool-btn active" id="toolMove" title="Move Tool (V)"><i
+            class="fa-solid fa-arrow-pointer"></i></button>
         <button class="tool-btn" id="toolFrame" title="Frame (F)"><i class="fa-solid fa-hashtag"></i></button>
         <button class="tool-btn" id="toolText" title="Text (T)"><i class="fa-solid fa-font"></i></button>
-        <button class="tool-btn" id="toolZoomIn" title="Acercar (+)"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-        <button class="tool-btn" id="toolZoomOut" title="Alejar (-)"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+        <button class="tool-btn" id="toolZoomIn" title="Acercar (+)"><i
+            class="fa-solid fa-magnifying-glass-plus"></i></button>
+        <button class="tool-btn" id="toolZoomOut" title="Alejar (-)"><i
+            class="fa-solid fa-magnifying-glass-minus"></i></button>
         <button class="tool-btn" id="toolResetZoom" title="100%">100%</button>
       </div>
 
       <div class="tool-group">
         <button class="tool-btn active" id="btnViewAll" onclick="switchView('all')">Todos</button>
-        <button class="tool-btn" id="btnViewDesktop" onclick="switchView('desktop')"><i class="fa-solid fa-display"></i> Desktop</button>
-        <button class="tool-btn" id="btnViewMobile" onclick="switchView('mobile')"><i class="fa-solid fa-mobile-screen"></i> Mobile</button>
-        <button class="tool-btn" id="btnViewTokens" onclick="switchView('tokens')"><i class="fa-solid fa-palette"></i> Design System</button>
+        <button class="tool-btn" id="btnViewDesktop" onclick="switchView('desktop')"><i class="fa-solid fa-display"></i>
+          Desktop</button>
+        <button class="tool-btn" id="btnViewMobile" onclick="switchView('mobile')"><i
+            class="fa-solid fa-mobile-screen"></i> Mobile</button>
+        <button class="tool-btn" id="btnViewTokens" onclick="switchView('tokens')"><i class="fa-solid fa-palette"></i>
+          Design System</button>
       </div>
     </div>
 
@@ -620,14 +637,15 @@
         </div>
         <div class="mockup-frame design-system">
           <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #fff; margin-bottom: 4px;">
-            VALOR Y ASOCIADOS
+            Sven Consulting
           </h3>
           <p style="font-size: 0.8rem; color: #8e8e8e; margin-bottom: 20px;">
             Guía de Estilos UI, Paleta Oficial y Componentes Reutilizables.
           </p>
 
           <!-- Paleta de Colores -->
-          <h4 style="font-size: 0.85rem; color: var(--figma-blue); margin-bottom: 10px; text-transform: uppercase;">1. Color Palette</h4>
+          <h4 style="font-size: 0.85rem; color: var(--figma-blue); margin-bottom: 10px; text-transform: uppercase;">1.
+            Color Palette</h4>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 24px;">
             <div class="color-swatch-item">
               <div class="color-preview" style="background: #0F2744;"></div>
@@ -660,28 +678,36 @@
           </div>
 
           <!-- Tipografía -->
-          <h4 style="font-size: 0.85rem; color: var(--figma-blue); margin-bottom: 10px; text-transform: uppercase;">2. Typography System</h4>
+          <h4 style="font-size: 0.85rem; color: var(--figma-blue); margin-bottom: 10px; text-transform: uppercase;">2.
+            Typography System</h4>
           <div style="background: rgba(255,255,255,0.04); padding: 14px; border-radius: 8px; margin-bottom: 24px;">
             <div style="margin-bottom: 10px;">
-              <span style="font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; display: block; color: #fff;">
+              <span
+                style="font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; display: block; color: #fff;">
                 Playfair Display (Serif)
               </span>
-              <span style="font-size: 0.72rem; color: #8e8e8e;">H1, H2, H3 - Títulos Institucionales, Autoridad y Solidez</span>
+              <span style="font-size: 0.72rem; color: #8e8e8e;">H1, H2, H3 - Títulos Institucionales, Autoridad y
+                Solidez</span>
             </div>
             <div>
-              <span style="font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 500; display: block; color: #ddd;">
+              <span
+                style="font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 500; display: block; color: #ddd;">
                 Inter (Sans-Serif Modern)
               </span>
-              <span style="font-size: 0.72rem; color: #8e8e8e;">Cuerpo, Botones, Inputs, Chatbot - Máxima legibilidad en móviles</span>
+              <span style="font-size: 0.72rem; color: #8e8e8e;">Cuerpo, Botones, Inputs, Chatbot - Máxima legibilidad en
+                móviles</span>
             </div>
           </div>
 
           <!-- Componentes Clave -->
-          <h4 style="font-size: 0.85rem; color: var(--figma-blue); margin-bottom: 10px; text-transform: uppercase;">3. Interactive Components</h4>
+          <h4 style="font-size: 0.85rem; color: var(--figma-blue); margin-bottom: 10px; text-transform: uppercase;">3.
+            Interactive Components</h4>
           <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
             <button class="mockup-pill-btn" style="background: #C99C3B; color: #fff;">Button Primary</button>
-            <button class="mockup-pill-btn" style="background: #25D366; color: #fff;"><i class="fa-brands fa-whatsapp"></i> WhatsApp CTA</button>
-            <button class="mockup-pill-btn" style="background: transparent; border: 1.5px solid #0F2744; color: #fff;">Outline Button</button>
+            <button class="mockup-pill-btn" style="background: #25D366; color: #fff;"><i
+                class="fa-brands fa-whatsapp"></i> WhatsApp CTA</button>
+            <button class="mockup-pill-btn"
+              style="background: transparent; border: 1.5px solid #0F2744; color: #fff;">Outline Button</button>
           </div>
         </div>
       </div>
@@ -698,8 +724,11 @@
       <div class="inspect-content" id="inspectPanel">
         <!-- Contenido dinámico al seleccionar elementos -->
         <div>
-          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--figma-text-muted); font-weight: 700;">Componente Seleccionado</span>
-          <h4 id="selectedCompName" style="color: #fff; font-size: 0.95rem; margin-top: 4px;">Landing Page Principal</h4>
+          <span
+            style="font-size: 0.75rem; text-transform: uppercase; color: var(--figma-text-muted); font-weight: 700;">Componente
+            Seleccionado</span>
+          <h4 id="selectedCompName" style="color: #fff; font-size: 0.95rem; margin-top: 4px;">Landing Page Principal
+          </h4>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 10px;">
@@ -722,13 +751,15 @@
         </div>
 
         <div>
-          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--figma-text-muted); font-weight: 700; margin-bottom: 8px; display: block;">Código CSS del Componente</span>
+          <span
+            style="font-size: 0.75rem; text-transform: uppercase; color: var(--figma-text-muted); font-weight: 700; margin-bottom: 8px; display: block;">Código
+            CSS del Componente</span>
           <div class="code-box" id="inspectCssBox">/* Token Styles */
---primary-navy: #0F2744;
---accent-gold: #C99C3B;
---accent-green: #3F6048;
-border-radius: 14px;
-box-shadow: 0 10px 30px rgba(15,39,68,0.09);</div>
+            --primary-navy: #0F2744;
+            --accent-gold: #C99C3B;
+            --accent-green: #3F6048;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(15,39,68,0.09);</div>
         </div>
 
         <button class="btn-copy" onclick="copyCssSnippet()">
@@ -736,8 +767,10 @@ box-shadow: 0 10px 30px rgba(15,39,68,0.09);</div>
         </button>
 
         <div style="border-top: 1px solid var(--figma-panel-border); padding-top: 14px;">
-          <span style="font-size: 0.72rem; color: var(--figma-text-muted); display: block; margin-bottom: 8px;">ENLACE DIRECTO DEL PROTOTIPO:</span>
-          <a href="index.html" target="_blank" style="font-size: 0.8rem; color: var(--figma-blue); display: flex; align-items: center; gap: 6px;">
+          <span style="font-size: 0.72rem; color: var(--figma-text-muted); display: block; margin-bottom: 8px;">ENLACE
+            DIRECTO DEL PROTOTIPO:</span>
+          <a href="index.html" target="_blank"
+            style="font-size: 0.8rem; color: var(--figma-blue); display: flex; align-items: center; gap: 6px;">
             <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir Landing Page en vivo
           </a>
         </div>
@@ -885,4 +918,5 @@ color: #0f2744; font-weight: 700;`
     }
   </script>
 </body>
+
 </html>

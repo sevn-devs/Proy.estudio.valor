@@ -1,5 +1,5 @@
 /**
- * ESTUDIO JURÍDICO VALOR Y ASOCIADOS
+ * ESTUDIO JURÍDICO ejemplo Y ASOCIADOS
  * Script principal: Inicializaciones, Formulario con selector de Provincias y Talones interactivos
  */
 
@@ -61,7 +61,7 @@ function initConsultationForm() {
 
     // Guardar en leads locales
     try {
-      const leads = JSON.parse(localStorage.getItem('valor_consultas_leads') || '[]');
+      const leads = JSON.parse(localStorage.getItem('ejemplo_consultas_leads') || '[]');
       leads.unshift({
         fecha: new Date().toLocaleString('es-AR'),
         nombre,
@@ -70,7 +70,7 @@ function initConsultationForm() {
         area,
         mensaje
       });
-      localStorage.setItem('valor_consultas_leads', JSON.stringify(leads));
+      localStorage.setItem('ejemplo_consultas_leads', JSON.stringify(leads));
     } catch (err) {
       console.warn("Storage no disponible", err);
     }
@@ -82,7 +82,7 @@ function initConsultationForm() {
     }
 
     const textoWhatsApp = encodeURIComponent(
-      `Hola Estudio Jurídico Valor y Asociados.\nMi nombre es: ${nombre}\nTeléfono: ${telefono}\nProvincia: ${provincia}\nÁrea: ${area}\nConsulta: ${mensaje}`
+      `Hola Estudio Jurídico ejemplo y Asociados.\nMi nombre es: ${nombre}\nTeléfono: ${telefono}\nProvincia: ${provincia}\nÁrea: ${area}\nConsulta: ${mensaje}`
     );
 
     const waLink = `https://wa.me/${tel}?text=${textoWhatsApp}`;
@@ -135,7 +135,7 @@ function playTearSound() {
     noise.connect(filter);
     filter.connect(ctx.destination);
     noise.start();
-  } catch (e) {}
+  } catch (e) { }
 }
 
 function showTearToast(phone) {
@@ -179,13 +179,13 @@ function initTearTabs() {
 
       // 3. Vibración táctil si el dispositivo la soporta
       if (navigator.vibrate) {
-        try { navigator.vibrate([30, 20, 40]); } catch (e) {}
+        try { navigator.vibrate([30, 20, 40]); } catch (e) { }
       }
 
       // 4. Copiar al portapapeles (robusto para Opera, Chrome, Windows 11)
       let copied = false;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(phone).then(() => { copied = true; }).catch(() => {});
+        navigator.clipboard.writeText(phone).then(() => { copied = true; }).catch(() => { });
       }
       if (!copied) {
         try {
@@ -197,7 +197,7 @@ function initTearTabs() {
           ta.select();
           document.execCommand('copy');
           document.body.removeChild(ta);
-        } catch (e) {}
+        } catch (e) { }
       }
 
       // 5. Toast visual
@@ -207,7 +207,7 @@ function initTearTabs() {
       setTimeout(() => {
         const abrir = confirm(`¡Arrancaste el teléfono ${phone}!\n(El número fue copiado a tu portapapeles).\n\n¿Querés enviar un mensaje de WhatsApp ahora mismo al estudio?`);
         if (abrir) {
-          window.open(`https://wa.me/549${cleanPhone}?text=Hola%2C%20quisiera%20hacer%20una%20consulta%20legal%20con%20Valor%20y%20Asociados`, '_blank');
+          window.open(`https://wa.me/549${cleanPhone}?text=Hola%2C%20quisiera%20hacer%20una%20consulta%20legal%20con%20ejemplo%20y%20Asociados`, '_blank');
         }
       }, 300);
     });

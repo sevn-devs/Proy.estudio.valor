@@ -1,5 +1,5 @@
 /**
- * Estudio Jurídico Valor y Asociados
+ * Estudio Jurídico ejemplo y Asociados
  * Datos iniciales: Provincias argentinas, Banners precargados, Videos y Base de Conocimiento del Bot
  */
 
@@ -121,7 +121,7 @@ const CONTACTO_OFICIAL = {
 // Base de preguntas frecuentes y respuestas automatizadas del Bot legal
 const BOT_KNOWLEDGE = {
   saludo: {
-    mensaje: "¡Hola! Bienvenido a **Valor y Asociados**. Soy el asistente legal virtual del estudio. Para brindarte una respuesta precisa y conectarte con el abogado correspondiente según tu jurisdicción, ¿de qué **provincia de Argentina** te comunicás?",
+    mensaje: "¡Hola! Bienvenido a **ejemplo y Asociados**. Soy el asistente legal virtual del estudio. Para brindarte una respuesta precisa y conectarte con el abogado correspondiente según tu jurisdicción, ¿de qué **provincia de Argentina** te comunicás?",
     esperaProvincia: true
   },
   areas: [
@@ -133,7 +133,7 @@ const BOT_KNOWLEDGE = {
         {
           clave: "denuncia",
           titulo: "¿Te denunciaron penalmente?",
-          texto: "Si fuiste denunciado o citado a declarar en fiscalía/comisaría, **tenés derecho constitucional a no declarar sin la presencia de un abogado de confianza**. Nunca declares sin asesoramiento previo. En Valor y Asociados asumimos defensas urgentes en CABA, Tucumán, Santiago del Estero y juzgados federales."
+          texto: "Si fuiste denunciado o citado a declarar en fiscalía/comisaría, **tenés derecho constitucional a no declarar sin la presencia de un abogado de confianza**. Nunca declares sin asesoramiento previo. En ejemplo y Asociados asumimos defensas urgentes en CABA, Tucumán, Santiago del Estero y juzgados federales."
         },
         {
           clave: "victima",

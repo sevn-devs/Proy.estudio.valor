@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ESTUDIO JURÍDICO VALOR Y ASOCIADOS
+   ESTUDIO JURÍDICO  EJEMPLO
    Design System & Styling inspirado en https://artificialanalysis.ai
    Modern High-Tech / Data-Dense Aesthetic • Suisse & Plus Jakarta Sans
    Palette: Deep Dark (#080A0F), Electric Violet (#8842FD), Lavender (#C394FF)
@@ -9,12 +9,18 @@
 
 :root {
   /* Artificial Analysis Core Palette */
-  --bg-deep: #080A0F;            /* Deep Tech Dark */
-  --bg-canvas: #0C1017;          /* Canvas Base */
-  --bg-card: #121722;            /* Card Surface */
-  --bg-card-hover: #171E2D;      /* Card Hover Surface */
-  --bg-input: #0A0D14;           /* Inputs & Controls */
-  --bg-elevated: #1B2232;        /* Floating Panels / Menus */
+  --bg-deep: #080A0F;
+  /* Deep Tech Dark */
+  --bg-canvas: #0C1017;
+  /* Canvas Base */
+  --bg-card: #121722;
+  /* Card Surface */
+  --bg-card-hover: #171E2D;
+  /* Card Hover Surface */
+  --bg-input: #0A0D14;
+  /* Inputs & Controls */
+  --bg-elevated: #1B2232;
+  /* Floating Panels / Menus */
 
   /* Hairline Borders */
   --border-subtle: rgba(255, 255, 255, 0.08);
@@ -23,13 +29,19 @@
   --border-hover: rgba(255, 255, 255, 0.16);
 
   /* Accents de Artificial Analysis */
-  --aa-purple: #8842FD;          /* Primary Electric Violet */
+  --aa-purple: #8842FD;
+  /* Primary Electric Violet */
   --aa-purple-hover: #9D62FE;
-  --aa-lavender: #C394FF;        /* Light Lavender Accent */
-  --aa-plum: #43003B;            /* Deep Plum Contrast */
-  --aa-green: #10B981;           /* Realtime Status Indicator */
-  --aa-cyan: #38BDF8;            /* Secondary Metric */
-  --aa-gold: #F59E0B;            /* Amber Highlight */
+  --aa-lavender: #C394FF;
+  /* Light Lavender Accent */
+  --aa-plum: #43003B;
+  /* Deep Plum Contrast */
+  --aa-green: #10B981;
+  /* Realtime Status Indicator */
+  --aa-cyan: #38BDF8;
+  /* Secondary Metric */
+  --aa-gold: #F59E0B;
+  /* Amber Highlight */
 
   /* Typography Colors */
   --text-main: #FFFFFF;
@@ -71,7 +83,9 @@
 }
 
 /* Reset y base */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -91,7 +105,7 @@ html {
 body {
   font-family: var(--font-body);
   background-color: var(--bg-deep);
-  background-image: 
+  background-image:
     radial-gradient(ellipse 80% 50% at 50% -20%, rgba(136, 66, 253, 0.16) 0%, transparent 60%),
     linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
@@ -120,7 +134,10 @@ img {
   display: block;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
   font-family: inherit;
   font-size: 16px;
   touch-action: manipulation;
@@ -135,7 +152,10 @@ button, input, select, textarea {
 }
 
 /* Tipografía Estilo Artificial Analysis */
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-heading);
   color: var(--text-main);
   font-weight: 700;
@@ -212,7 +232,8 @@ h1, h2, h3, h4 {
   gap: 12px;
 }
 
-.topbar-left, .topbar-right {
+.topbar-left,
+.topbar-right {
   display: flex;
   align-items: center;
   gap: 20px;
@@ -261,8 +282,17 @@ h1, h2, h3, h4 {
 }
 
 @keyframes pulseGreen {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.2); }
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
 }
 
 /* Navbar */
@@ -489,12 +519,10 @@ h1, h2, h3, h4 {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    rgba(8, 10, 15, 0.96) 0%,
-    rgba(8, 10, 15, 0.90) 50%,
-    rgba(8, 10, 15, 0.65) 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(8, 10, 15, 0.96) 0%,
+      rgba(8, 10, 15, 0.90) 50%,
+      rgba(8, 10, 15, 0.65) 100%);
   z-index: 1;
 }
 
@@ -574,8 +602,13 @@ h1, h2, h3, h4 {
   box-shadow: 0 0 15px rgba(136, 66, 253, 0.3);
 }
 
-.slider-btn.prev { left: 20px; }
-.slider-btn.next { right: 20px; }
+.slider-btn.prev {
+  left: 20px;
+}
+
+.slider-btn.next {
+  right: 20px;
+}
 
 .slider-dots {
   position: absolute;
@@ -726,9 +759,20 @@ h1, h2, h3, h4 {
   margin-bottom: 16px;
 }
 
-.area-card.penal .area-badge-icon { color: var(--aa-lavender); border-color: var(--border-violet); }
-.area-card.civil .area-badge-icon { color: var(--aa-cyan); border-color: rgba(56, 189, 248, 0.3); }
-.area-card.jubilados .area-badge-icon { color: var(--aa-green); border-color: rgba(16, 185, 129, 0.3); }
+.area-card.penal .area-badge-icon {
+  color: var(--aa-lavender);
+  border-color: var(--border-violet);
+}
+
+.area-card.civil .area-badge-icon {
+  color: var(--aa-cyan);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.area-card.jubilados .area-badge-icon {
+  color: var(--aa-green);
+  border-color: rgba(16, 185, 129, 0.3);
+}
 
 .area-header h3 {
   color: #ffffff;
@@ -761,14 +805,21 @@ h1, h2, h3, h4 {
   color: #E2E8F0;
 }
 
-.civil-highlight-box ul { list-style: none; }
+.civil-highlight-box ul {
+  list-style: none;
+}
+
 .civil-highlight-box li {
   margin-bottom: 6px;
   display: flex;
   align-items: flex-start;
   gap: 8px;
 }
-.civil-highlight-box li:last-child { margin-bottom: 0; }
+
+.civil-highlight-box li:last-child {
+  margin-bottom: 0;
+}
+
 .civil-highlight-box li i {
   color: var(--aa-cyan);
   margin-top: 3px;
@@ -796,16 +847,27 @@ h1, h2, h3, h4 {
   color: var(--text-main);
 }
 
-.services-list li:last-child { border-bottom: none; }
+.services-list li:last-child {
+  border-bottom: none;
+}
+
 .services-list li i {
   font-size: 0.85rem;
   margin-top: 4px;
   flex-shrink: 0;
 }
 
-.area-card.penal .services-list li i { color: var(--aa-purple); }
-.area-card.civil .services-list li i { color: var(--aa-cyan); }
-.area-card.jubilados .services-list li i { color: var(--aa-green); }
+.area-card.penal .services-list li i {
+  color: var(--aa-purple);
+}
+
+.area-card.civil .services-list li i {
+  color: var(--aa-cyan);
+}
+
+.area-card.jubilados .services-list li i {
+  color: var(--aa-green);
+}
 
 .area-footer {
   margin-top: auto;
@@ -822,7 +884,9 @@ h1, h2, h3, h4 {
   display: block;
 }
 
-.btn-area { width: 100%; }
+.btn-area {
+  width: 100%;
+}
 
 /* ==========================================================================
    VIDEOS EXPLICATIVOS (TECH MATRIX CARDS)
@@ -1153,7 +1217,7 @@ textarea.form-control {
 .sede-card:hover {
   transform: translateY(-4px);
   border-color: var(--border-violet);
-  box-shadow: 0 15px 35px -10px rgba(0,0,0,0.7);
+  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.7);
 }
 
 .sede-icon {
@@ -1259,13 +1323,16 @@ textarea.form-control {
   0% {
     transform: translateY(0) rotate(0deg);
   }
+
   25% {
     transform: translateY(6px) rotate(-4deg);
   }
+
   55% {
     transform: translateY(18px) rotate(8deg);
     opacity: 0.85;
   }
+
   100% {
     transform: translateY(26px) rotate(5deg);
     opacity: 0.38;
@@ -1377,8 +1444,14 @@ textarea.form-control {
   margin-bottom: 16px;
 }
 
-.footer-links { list-style: none; }
-.footer-links li { margin-bottom: 9px; }
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 9px;
+}
+
 .footer-links a {
   color: var(--text-secondary);
   font-size: 0.86rem;
@@ -1561,7 +1634,9 @@ textarea.form-control {
   min-height: 36px;
 }
 
-.chat-btn-icon:hover { color: #fff; }
+.chat-btn-icon:hover {
+  color: #fff;
+}
 
 .chatbot-messages {
   flex: 1;
@@ -1585,8 +1660,15 @@ textarea.form-control {
 }
 
 @keyframes messageAppear {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .message.bot {
@@ -1628,7 +1710,8 @@ textarea.form-control {
   justify-content: space-between;
 }
 
-.chat-option-btn:hover, .chat-option-btn:active {
+.chat-option-btn:hover,
+.chat-option-btn:active {
   background: rgba(136, 66, 253, 0.15);
   border-color: var(--border-violet);
   color: var(--aa-lavender);
@@ -1820,8 +1903,13 @@ textarea.form-control {
   flex: 1;
 }
 
-.tab-content { display: none; }
-.tab-content.active { display: block; }
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
 
 .upload-dropzone {
   border: 2px dashed var(--border-violet);
@@ -1896,26 +1984,32 @@ textarea.form-control {
    RESPONSIVE DESIGN (BREAKPOINTS)
    ========================================================================== */
 @media (max-width: 1024px) {
+
   .areas-grid,
   .videos-grid,
   .sedes-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  
+
   .consultation-grid {
     grid-template-columns: 1fr;
     gap: 36px;
   }
-  
+
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 768px) {
-  .topbar { display: none; }
-  .mobile-toggle { display: flex; }
-  
+  .topbar {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: flex;
+  }
+
   .nav-links {
     position: fixed;
     top: calc(70px + var(--safe-top));
@@ -1933,7 +2027,7 @@ textarea.form-control {
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
     z-index: 998;
   }
-  
+
   .nav-links.open {
     transform: translateY(0);
     opacity: 1;
@@ -1946,14 +2040,16 @@ textarea.form-control {
     padding: 10px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   }
-  
-  .nav-cta { display: none; }
-  
+
+  .nav-cta {
+    display: none;
+  }
+
   .pillars-grid {
     grid-template-columns: 1fr;
     gap: 14px;
   }
-  
+
   .areas-grid,
   .videos-grid,
   .sedes-grid {
@@ -1967,7 +2063,7 @@ textarea.form-control {
   .sedes-section {
     padding: 60px 0;
   }
-  
+
   .hero-slider-section,
   .slider-container,
   .slide {
@@ -1975,20 +2071,41 @@ textarea.form-control {
     height: auto;
   }
 
-  .slide-content { padding: 30px 0 45px 0; }
-  .slide-title { font-size: 2rem; }
-  .slide-subtitle { font-size: 1rem; margin-bottom: 24px; }
-  .slide-actions { flex-direction: column; width: 100%; }
-  .slide-actions .btn { width: 100%; }
-  .slider-btn { display: none; }
-  
+  .slide-content {
+    padding: 30px 0 45px 0;
+  }
+
+  .slide-title {
+    font-size: 2rem;
+  }
+
+  .slide-subtitle {
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+
+  .slide-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .slide-actions .btn {
+    width: 100%;
+  }
+
+  .slider-btn {
+    display: none;
+  }
+
   .form-row {
     grid-template-columns: 1fr;
     gap: 0;
   }
 
-  .consultation-card { padding: 26px 20px; }
-  
+  .consultation-card {
+    padding: 26px 20px;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -1999,7 +2116,7 @@ textarea.form-control {
     text-align: center;
     gap: 8px;
   }
-  
+
   .chatbot-window {
     width: calc(100vw - 28px);
     right: 14px;
@@ -2007,9 +2124,22 @@ textarea.form-control {
     height: min(520px, calc(100dvh - 120px));
   }
 
-  .chatbot-trigger { width: 56px; height: 56px; font-size: 1.4rem; }
-  .admin-trigger-fab { left: 14px; bottom: calc(20px + var(--safe-bottom)); padding: 8px 14px; }
-  .chatbot-widget { right: 14px; bottom: calc(20px + var(--safe-bottom)); }
+  .chatbot-trigger {
+    width: 56px;
+    height: 56px;
+    font-size: 1.4rem;
+  }
+
+  .admin-trigger-fab {
+    left: 14px;
+    bottom: calc(20px + var(--safe-bottom));
+    padding: 8px 14px;
+  }
+
+  .chatbot-widget {
+    right: 14px;
+    bottom: calc(20px + var(--safe-bottom));
+  }
 
   .tear-tabs-container {
     justify-content: flex-start;
@@ -2027,10 +2157,31 @@ textarea.form-control {
 }
 
 @media (max-width: 480px) {
-  .brand-text h1 { font-size: 1.05rem; }
-  .brand-text span { font-size: 0.65rem; }
-  .brand-icon { width: 38px; height: 38px; font-size: 1.15rem; }
-  .slide-title { font-size: 1.75rem; }
-  .consultation-card { padding: 22px 16px; }
-  .chatbot-window { width: calc(100vw - 20px); right: 10px; bottom: calc(80px + var(--safe-bottom)); }
+  .brand-text h1 {
+    font-size: 1.05rem;
+  }
+
+  .brand-text span {
+    font-size: 0.65rem;
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1.15rem;
+  }
+
+  .slide-title {
+    font-size: 1.75rem;
+  }
+
+  .consultation-card {
+    padding: 22px 16px;
+  }
+
+  .chatbot-window {
+    width: calc(100vw - 20px);
+    right: 10px;
+    bottom: calc(80px + var(--safe-bottom));
+  }
 }

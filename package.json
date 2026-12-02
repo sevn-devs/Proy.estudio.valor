@@ -1,7 +1,7 @@
 {
-  "name": "estudio-juridico-valor-y-asociados",
+  "name": "estudio-juridico-de-Ejemplo",
   "version": "2.0.0",
-  "description": "Landing Page Estudio Jurídico Valor y Asociados - Powered by Astro",
+  "description": "Landing Page Estudio Jurídico de Ejemplo- Powered by Astro",
   "type": "module",
   "scripts": {
     "dev": "astro dev --host",

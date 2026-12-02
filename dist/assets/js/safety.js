@@ -1,5 +1,5 @@
 /* Helpers compartidos por los scripts clásicos. Sin persistencia de consultas. */
-const ValorSafety = Object.freeze({
+const ejemploSafety = Object.freeze({
   escapeHTML(value) {
     return String(value ?? '').replace(/[&<>"']/g, char => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -33,6 +33,6 @@ const ValorSafety = Object.freeze({
   },
   whatsappURL(province) {
     // No incorporar nombre, área, provincia ni relato en query strings.
-    return `https://wa.me/${this.contact(province)}?text=${encodeURIComponent('Hola, quisiera conocer los canales de atención de Valor y Asociados.')}`;
+    return `https://wa.me/${this.contact(province)}?text=${encodeURIComponent('Hola, quisiera conocer los canales de atención de ejemplo y Asociados.')}`;
   }
 });

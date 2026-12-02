@@ -1,12 +1,12 @@
 /**
- * ESTUDIO JURÍDICO VALOR Y ASOCIADOS
+ * ESTUDIO JURÍDICO ejemplo Y ASOCIADOS
  * Gestor dinámico de Banners y Videos con persistencia y Panel de Carga
  */
 
 class MediaManager {
   constructor() {
-    this.storageKeyBanners = 'valor_asociados_banners';
-    this.storageKeyVideos = 'valor_asociados_videos';
+    this.storageKeyBanners = 'ejemplo_asociados_banners';
+    this.storageKeyVideos = 'ejemplo_asociados_videos';
 
     this.banners = this.loadBanners();
     this.videos = this.loadVideos();
@@ -161,7 +161,7 @@ class MediaManager {
     try {
       const stored = localStorage.getItem(this.storageKeyBanners);
       const parsed = stored ? JSON.parse(stored) : DEFAULT_BANNERS;
-      return Array.isArray(parsed) ? parsed.filter(item => item && typeof item.title === 'string' && ValorSafety.imageURL(item.imageUrl)).slice(0, 20) : [...DEFAULT_BANNERS];
+      return Array.isArray(parsed) ? parsed.filter(item => item && typeof item.title === 'string' && ejemploSafety.imageURL(item.imageUrl)).slice(0, 20) : [...DEFAULT_BANNERS];
     } catch (e) {
       return [...DEFAULT_BANNERS];
     }
@@ -181,7 +181,7 @@ class MediaManager {
     try {
       const stored = localStorage.getItem(this.storageKeyVideos);
       const parsed = stored ? JSON.parse(stored) : DEFAULT_VIDEOS;
-      return Array.isArray(parsed) ? parsed.filter(item => item && typeof item.title === 'string' && ValorSafety.videoURL(item.url)).slice(0, 20) : [...DEFAULT_VIDEOS];
+      return Array.isArray(parsed) ? parsed.filter(item => item && typeof item.title === 'string' && ejemploSafety.videoURL(item.url)).slice(0, 20) : [...DEFAULT_VIDEOS];
     } catch (e) {
       return [...DEFAULT_VIDEOS];
     }
@@ -210,7 +210,7 @@ class MediaManager {
           <div class="container">
             <div class="slide-content">
               <span class="slide-badge">ESTUDIO JURÍDICO</span>
-              <h2 class="slide-title">VALOR Y ASOCIADOS</h2>
+              <h2 class="slide-title">ejemplo Y ASOCIADOS</h2>
               <p class="slide-subtitle">Tu tranquilidad, nuestra prioridad.</p>
             </div>
           </div>
@@ -224,18 +224,18 @@ class MediaManager {
       slide.className = `slide ${index === 0 ? 'active' : ''}`;
       slide.inert = index !== 0;
       slide.setAttribute('aria-hidden', String(index !== 0));
-      slide.style.backgroundImage = `url('${ValorSafety.imageURL(banner.imageUrl)}')`;
+      slide.style.backgroundImage = `url('${ejemploSafety.imageURL(banner.imageUrl)}')`;
 
       slide.innerHTML = `
         <div class="slide-overlay"></div>
         <div class="container">
           <div class="slide-content">
-            <span class="slide-badge">${ValorSafety.escapeHTML(banner.tag || 'VALOR Y ASOCIADOS')}</span>
-            <h2 class="slide-title">${ValorSafety.escapeHTML(banner.title)}</h2>
-            <p class="slide-subtitle">${ValorSafety.escapeHTML(banner.subtitle)}</p>
+            <span class="slide-badge">${ejemploSafety.escapeHTML(banner.tag || 'ejemplo Y ASOCIADOS')}</span>
+            <h2 class="slide-title">${ejemploSafety.escapeHTML(banner.title)}</h2>
+            <p class="slide-subtitle">${ejemploSafety.escapeHTML(banner.subtitle)}</p>
             <div class="slide-actions">
               <a href="${banner.linkTarget === '#areas' ? '#areas' : '#contacto'}" class="btn btn-gold">
-                ${ValorSafety.escapeHTML(banner.buttonText || 'Consultar Caso')} <i class="fa-solid fa-arrow-right"></i>
+                ${ejemploSafety.escapeHTML(banner.buttonText || 'Consultar Caso')} <i class="fa-solid fa-arrow-right"></i>
               </a>
               <button class="btn btn-outline" onclick="window.chatbotInstance && window.chatbotInstance.toggleWindow()" style="border-color: #fff; color: #fff;">
                 <i class="fa-solid fa-comment-dots"></i> Asistente Virtual
@@ -311,7 +311,7 @@ class MediaManager {
       card.className = 'video-card';
 
       // Si es YouTube embed o video local
-      const safeURL = ValorSafety.videoURL(video.url);
+      const safeURL = ejemploSafety.videoURL(video.url);
       if (!safeURL) return;
       const isEmbed = safeURL.startsWith('https://www.youtube-nocookie.com/embed/');
 
@@ -320,16 +320,16 @@ class MediaManager {
           ${isEmbed ? `
             <button type="button" class="btn btn-outline video-load" data-video="${safeURL}">Cargar video de YouTube (servicio externo)</button>
           ` : `
-            <video controls preload="none" poster="${ValorSafety.escapeHTML(ValorSafety.imageURL(video.thumbnail))}" style="width: 100%; height: 100%; object-fit: cover;">
-              <source src="${ValorSafety.escapeHTML(safeURL)}" type="${safeURL.startsWith('data:video/webm;') ? 'video/webm' : 'video/mp4'}">
+            <video controls preload="none" poster="${ejemploSafety.escapeHTML(ejemploSafety.imageURL(video.thumbnail))}" style="width: 100%; height: 100%; object-fit: cover;">
+              <source src="${ejemploSafety.escapeHTML(safeURL)}" type="${safeURL.startsWith('data:video/webm;') ? 'video/webm' : 'video/mp4'}">
               Tu navegador no soporta el formato de video.
             </video>
           `}
         </div>
         <div class="video-info">
-          <span class="video-category">${ValorSafety.escapeHTML(video.category || 'Información general')}</span>
-          <h3 class="video-title">${ValorSafety.escapeHTML(video.title)}</h3>
-          <p class="video-desc">${ValorSafety.escapeHTML(video.description)}</p>
+          <span class="video-category">${ejemploSafety.escapeHTML(video.category || 'Información general')}</span>
+          <h3 class="video-title">${ejemploSafety.escapeHTML(video.title)}</h3>
+          <p class="video-desc">${ejemploSafety.escapeHTML(video.description)}</p>
           <a href="#contacto" class="btn btn-outline" style="font-size: 0.8rem; padding: 6px 14px; align-self: flex-start;">
             <i class="fa-solid fa-scale-balanced"></i> Consultar sobre este tema
           </a>
@@ -379,7 +379,7 @@ class MediaManager {
       this.tempBannerImageBase64 = loadEvent.target.result;
       this.bannerDropzone.innerHTML = `
         <img src="${this.tempBannerImageBase64}" style="max-height: 120px; margin: 0 auto 10px auto; border-radius: 6px;" />
-        <p style="font-size: 0.85rem; color: #1a6b33; font-weight: 700;">✓ Imagen seleccionada: ${ValorSafety.escapeHTML(file.name)}</p>
+        <p style="font-size: 0.85rem; color: #1a6b33; font-weight: 700;">✓ Imagen seleccionada: ${ejemploSafety.escapeHTML(file.name)}</p>
         <span style="font-size: 0.75rem; color: var(--text-muted);">Clic para cambiar</span>
       `;
     };
@@ -450,7 +450,7 @@ class MediaManager {
       this.tempVideoBase64 = loadEvent.target.result;
       this.videoDropzone.innerHTML = `
         <i class="fa-solid fa-circle-check" style="color: #25d366; font-size: 2.2rem;"></i>
-        <p style="font-size: 0.88rem; font-weight: 700; color: #1b6330;">Video cargado: ${ValorSafety.escapeHTML(file.name)}</p>
+        <p style="font-size: 0.88rem; font-weight: 700; color: #1b6330;">Video cargado: ${ejemploSafety.escapeHTML(file.name)}</p>
         <span style="font-size: 0.75rem; color: var(--text-muted);">Clic para reemplazar</span>
       `;
     };
@@ -481,7 +481,7 @@ class MediaManager {
       videoUrl = `https://www.youtube.com/embed/${id}`;
     }
 
-    const safeURL = ValorSafety.videoURL(this.tempVideoBase64 || videoUrl);
+    const safeURL = ejemploSafety.videoURL(this.tempVideoBase64 || videoUrl);
     if (!safeURL) { alert('Usá un enlace HTTPS de YouTube válido o un video MP4/WebM.'); return; }
     const newVideo = {
       id: `video-${Date.now()}`,
@@ -532,10 +532,10 @@ class MediaManager {
         item.className = 'manage-item';
         item.innerHTML = `
           <div class="manage-item-info">
-            <img src="${ValorSafety.escapeHTML(ValorSafety.imageURL(b.imageUrl))}" class="manage-item-thumb" alt="${ValorSafety.escapeHTML(b.title)}" loading="lazy" width="60" height="60">
+            <img src="${ejemploSafety.escapeHTML(ejemploSafety.imageURL(b.imageUrl))}" class="manage-item-thumb" alt="${ejemploSafety.escapeHTML(b.title)}" loading="lazy" width="60" height="60">
             <div class="manage-item-text">
-              <h5>${ValorSafety.escapeHTML(b.title)}</h5>
-              <span>Etiqueta: ${ValorSafety.escapeHTML(b.tag || 'General')}</span>
+              <h5>${ejemploSafety.escapeHTML(b.title)}</h5>
+              <span>Etiqueta: ${ejemploSafety.escapeHTML(b.tag || 'General')}</span>
             </div>
           </div>
           <button class="btn btn-outline" aria-label="Eliminar banner local" style="color: #e63946; border-color: #e63946; padding: 4px 10px; font-size: 0.8rem;">
@@ -559,8 +559,8 @@ class MediaManager {
               <i class="fa-solid fa-play"></i>
             </div>
             <div class="manage-item-text">
-              <h5>${ValorSafety.escapeHTML(v.title)}</h5>
-              <span>${ValorSafety.escapeHTML(v.category)}</span>
+              <h5>${ejemploSafety.escapeHTML(v.title)}</h5>
+              <span>${ejemploSafety.escapeHTML(v.category)}</span>
             </div>
           </div>
           <button class="btn btn-outline" aria-label="Eliminar video local" style="color: #e63946; border-color: #e63946; padding: 4px 10px; font-size: 0.8rem;">

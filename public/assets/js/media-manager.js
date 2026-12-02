@@ -1,12 +1,12 @@
 /**
- * ESTUDIO JURÍDICO VALOR Y ASOCIADOS
+ * ESTUDIO JURÍDICO ejemplo Y ASOCIADOS
  * Gestor dinámico de Banners y Videos con persistencia y Panel de Carga
  */
 
 class MediaManager {
   constructor() {
-    this.storageKeyBanners = 'valor_asociados_banners';
-    this.storageKeyVideos = 'valor_asociados_videos';
+    this.storageKeyBanners = 'ejemplo_asociados_banners';
+    this.storageKeyVideos = 'ejemplo_asociados_videos';
 
     this.banners = this.loadBanners();
     this.videos = this.loadVideos();
@@ -190,7 +190,7 @@ class MediaManager {
           <div class="container">
             <div class="slide-content">
               <span class="slide-badge">ESTUDIO JURÍDICO</span>
-              <h2 class="slide-title">VALOR Y ASOCIADOS</h2>
+              <h2 class="slide-title">ejemplo Y ASOCIADOS</h2>
               <p class="slide-subtitle">Tu tranquilidad, nuestra prioridad.</p>
             </div>
           </div>
@@ -208,7 +208,7 @@ class MediaManager {
         <div class="slide-overlay"></div>
         <div class="container">
           <div class="slide-content">
-            <span class="slide-badge">${banner.tag || 'VALOR Y ASOCIADOS'}</span>
+            <span class="slide-badge">${banner.tag || 'ejemplo Y ASOCIADOS'}</span>
             <h2 class="slide-title">${banner.title}</h2>
             <p class="slide-subtitle">${banner.subtitle}</p>
             <div class="slide-actions">

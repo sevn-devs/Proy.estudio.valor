@@ -59,7 +59,7 @@ class LegalChatbot {
     this.messages.scrollTop = this.messages.scrollHeight;
   }
   renderWelcome() {
-    this.appendMessage('Soy el asistente guiado de Valor y Asociados. Organizo el contacto inicial; no doy asesoramiento jurídico ni reemplazo a un profesional. No ingreses nombres, documentos ni relatos del caso. ¿Desde qué provincia consultás?');
+    this.appendMessage('Soy el asistente guiado de ejemplo y Asociados. Organizo el contacto inicial; no doy asesoramiento jurídico ni reemplazo a un profesional. No ingreses nombres, documentos ni relatos del caso. ¿Desde qué provincia consultás?');
     const label = document.createElement('label');
     label.htmlFor = 'chatProvinciaSelect';
     label.textContent = 'Provincia';
@@ -99,7 +99,7 @@ class LegalChatbot {
   escalateToHuman() {
     this.appendMessage(`Selección: ${this.province || 'Provincia por elegir'} · ${this.area || 'Área por elegir'}. No se envió una consulta ni se reservó un turno. WhatsApp es un servicio externo: el enlace solo incluye un saludo genérico, sin esta selección ni conversación.`);
     const link = document.createElement('a');
-    link.href = ValorSafety.whatsappURL(this.province);
+    link.href = ejemploSafety.whatsappURL(this.province);
     link.textContent = 'Abrir WhatsApp y decidir qué enviar';
     link.className = 'btn btn-whatsapp';
     link.target = '_blank';
