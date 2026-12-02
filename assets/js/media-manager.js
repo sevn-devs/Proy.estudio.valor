@@ -180,8 +180,8 @@ class MediaManager {
   // --- RENDERIZADO DEL HERO SLIDER ---
   renderSlider() {
     if (!this.sliderContainer) return;
-    this.sliderContainer.innerHTML = '';
-    this.dotsContainer.innerHTML = '';
+    this.sliderContainer.replaceChildren();
+    this.dotsContainer.replaceChildren();
 
     if (this.banners.length === 0) {
       this.sliderContainer.innerHTML = `
@@ -272,7 +272,7 @@ class MediaManager {
   // --- RENDERIZADO DE VIDEOS ---
   renderVideos() {
     if (!this.videosGrid) return;
-    this.videosGrid.innerHTML = '';
+    this.videosGrid.replaceChildren();
 
     if (this.videos.length === 0) {
       this.videosGrid.innerHTML = `
@@ -472,7 +472,7 @@ class MediaManager {
   renderAdminLists() {
     // Listado Banners
     if (this.adminBannersList) {
-      this.adminBannersList.innerHTML = '';
+      this.adminBannersList.replaceChildren();
       this.banners.forEach(b => {
         const item = document.createElement('div');
         item.className = 'manage-item';
@@ -494,7 +494,7 @@ class MediaManager {
 
     // Listado Videos
     if (this.adminVideosList) {
-      this.adminVideosList.innerHTML = '';
+      this.adminVideosList.replaceChildren();
       this.videos.forEach(v => {
         const item = document.createElement('div');
         item.className = 'manage-item';
