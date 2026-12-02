@@ -1,4 +1,4 @@
-# Valor y Asociados — demo institucional
+# Valor y Asociados — Demo Institucional
 
 Sitio Astro estático con presentación de especialidades, contacto por WhatsApp y asistente guiado de clasificación. **Es una demo fuera de indexación.** No confirma recepción de consultas, no agenda turnos y no ofrece asesoramiento jurídico personalizado.
 
